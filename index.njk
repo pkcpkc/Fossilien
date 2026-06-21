@@ -1,0 +1,99 @@
+---
+permalink: index.html
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fossilien</title>
+    <link rel="stylesheet" href="{{ 'assets/styles.css' | relativeUrl }}">
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="page-header">
+        <p class="eyebrow">Sammlung</p>
+        <h1>Fossilien</h1>
+      </header>
+
+      <section class="fossil-grid" aria-label="Fossilien">
+        {% for fossil in collections.fossils %}
+          {% set title = fossil.templateContent | fossilTitle(fossil.inputPath) %}
+          {% set shortTitle = title | cardTitle %}
+          {% set images = fossil.inputPath | fossilImages %}
+          <article class="fossil-card" data-fossil-card tabindex="0" role="button" aria-haspopup="dialog" aria-label="{{ title }}">
+            <div class="card-gallery" data-slider>
+              <div class="card-gallery__stage">
+                {% for image in images %}
+                  <img
+                    src="{{ image | relativeUrl }}"
+                    alt="{{ title }}{% if images.length > 1 %}, Bild {{ loop.index }}{% endif %}"
+                    class="card-gallery__image{% if loop.first %} is-active{% endif %}"
+                    loading="lazy"
+                    data-slide>
+                {% endfor %}
+                {% if images.length == 0 %}
+                  <span class="fossil-card__placeholder">Kein Bild</span>
+                {% endif %}
+                {% if images.length > 1 %}
+                  <button class="slider-arrow slider-arrow--previous" type="button" data-slide-prev aria-label="Vorheriges Bild">
+                    <span aria-hidden="true">&larr;</span>
+                  </button>
+                  <button class="slider-arrow slider-arrow--next" type="button" data-slide-next aria-label="Nächstes Bild">
+                    <span aria-hidden="true">&rarr;</span>
+                  </button>
+                {% endif %}
+              </div>
+            </div>
+            <span class="fossil-card__title">{{ shortTitle }}</span>
+
+            <template data-fossil-detail>
+              <article class="detail" aria-labelledby="detail-title-{{ loop.index }}">
+                <div class="detail__media" data-slider>
+                  <div class="detail__stage">
+                    <h2 class="detail__image-title" id="detail-title-{{ loop.index }}">{{ title }}</h2>
+                    {% for image in images %}
+                      <img
+                        src="{{ image | relativeUrl }}"
+                        alt="{{ title }}{% if images.length > 1 %}, Bild {{ loop.index }}{% endif %}"
+                        class="detail__image{% if loop.first %} is-active{% endif %}"
+                        data-slide>
+                    {% endfor %}
+                    {% if images.length == 0 %}
+                      <div class="detail__empty">Kein Bild vorhanden</div>
+                    {% endif %}
+                    {% if images.length > 1 %}
+                      <button class="slider-arrow slider-arrow--previous" type="button" data-slide-prev aria-label="Vorheriges Bild">
+                        <span aria-hidden="true">&larr;</span>
+                      </button>
+                      <span class="detail__counter" data-slide-counter>1 / {{ images.length }}</span>
+                      <button class="slider-arrow slider-arrow--next" type="button" data-slide-next aria-label="Nächstes Bild">
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+                    {% endif %}
+                  </div>
+                </div>
+
+                <div class="detail__text">
+                  {{ fossil.templateContent | safe }}
+                </div>
+              </article>
+            </template>
+          </article>
+        {% endfor %}
+      </section>
+    </main>
+
+    <div class="detail-overlay" data-overlay hidden>
+      <div class="detail-overlay__scrim" data-close-detail></div>
+      <div class="detail-overlay__panel" role="dialog" aria-modal="true" aria-label="Fossil Detailansicht">
+        <button class="detail-overlay__close icon-button" type="button" data-close-detail aria-label="Schliessen">
+          <span aria-hidden="true">&times;</span>
+        </button>
+        <div data-detail-mount></div>
+      </div>
+    </div>
+
+    <script src="{{ 'assets/app.js' | relativeUrl }}" defer></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "fossilien",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "clean": "node scripts/clean-site.js",
+    "build": "npm run clean && eleventy",
+    "dev": "npm run build && node scripts/serve-site.js"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2"
+  }
+}
