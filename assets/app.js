@@ -1,6 +1,7 @@
 const overlay = document.querySelector("[data-overlay]");
 const mount = document.querySelector("[data-detail-mount]");
 const closeButtons = document.querySelectorAll("[data-close-detail]");
+const detailPanel = document.querySelector(".detail-overlay__panel");
 let activeCard = null;
 
 function setupSlider(container) {
@@ -55,6 +56,7 @@ function openDetail(card) {
 
   mount.replaceChildren(template.content.cloneNode(true));
   overlay.hidden = false;
+  detailPanel.scrollTop = 0;
   document.body.style.overflow = "hidden";
 
   const slider = mount.querySelector("[data-slider]");
